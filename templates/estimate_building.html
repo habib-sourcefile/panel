@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block page_title %}Building Cost Estimate{% endblock %}
+
+{% block content %}
+
+<h2>🏠 Building Cost Estimation</h2>
+<p class="category-desc">
+    Estimate total construction cost based on plot size, floors & material rates.
+</p>
+
+<!-- ================= INPUT CARD ================= -->
+<div class="card section">
+
+<form method="post" action="/estimate/building">
+
+<h3>📌 Project Information</h3>
+
+<div class="form-grid">
+    <div>
+        <label>Plot Area (SFT)</label>
+        <input type="number" name="plot_area" required>
+    </div>
+
+    <div>
+        <label>No. of Floors</label>
+        <input type="number" name="floors" value="6" required>
+    </div>
+
+    <div>
+        <label>Construction Type</label>
+        <select name="type">
+            <option value="normal">Normal</option>
+            <option value="premium">Premium</option>
+        </select>
+    </div>
+</div>
+
+<hr>
+
+<h3>💰 Material Rate Assumptions (৳)</h3>
+<p class="category-desc">
+    You may adjust rates according to current market price.
+</p>
+
+<div class="form-grid">
+    <div>
+        <label>Cement (per bag)</label>
+        <input type="number" name="rate_cement" value="550">
+    </div>
+
+    <div>
+        <label>Rod (per ton)</label>
+        <input type="number" name="rate_rod" value="95000">
+    </div>
+
+    <div>
+        <label>Sand (per CFT)</label>
+        <input type="number" name="rate_sand" value="45">
+    </div>
+
+    <div>
+        <label>Brick (per pcs)</label>
+        <input type="number" name="rate_brick" value="12">
+    </div>
+</div>
+
+<button type="submit" style="margin-top:20px;">
+    🔍 Calculate Estimate
+</button>
+
+</form>
+</div>
+
+<!-- ================= RESULT ================= -->
+{% if result %}
+
+<!-- ===== SUMMARY ===== -->
+<div class="card section highlight">
+    <h3>📊 Cost Summary</h3>
+
+    <div class="summary-grid">
+        <div>
+            <strong>Total Estimated Cost</strong>
+            <div class="big">৳ {{ result.summary.total }}</div>
+        </div>
+        <div>
+            Structure Cost<br>
+            ৳ {{ result.summary.structure }}
+        </div>
+        <div>
+            Finishing Cost<br>
+            ৳ {{ result.summary.finishing }}
+        </div>
+    </div>
+</div>
+
+<!-- ===== BREAKDOWN ===== -->
+<div class="card section">
+<h3>📂 Detailed Breakdown</h3>
+
+<details open>
+    <summary>🏗 Structural Works</summary>
+    <ul>
+        <li>RCC Work: {{ result.structure.rcc_qty }} m³ → ৳ {{ result.structure.rcc_cost }}</li>
+        <li>Brickwork: {{ result.structure.brick_qty }} pcs → ৳ {{ result.structure.brick_cost }}</li>
+    </ul>
+</details>
+
+<details>
+    <summary>🎨 Finishing Works</summary>
+    <ul>
+        <li>Plaster: {{ result.finishing.plaster_qty }} SFT → ৳ {{ result.finishing.plaster_cost }}</li>
+        <li>Flooring: {{ result.finishing.floor_qty }} SFT → ৳ {{ result.finishing.floor_cost }}</li>
+    </ul>
+</details>
+</div>
+
+<!-- ===== MATERIAL REQUIREMENT ===== -->
+<div class="card section">
+<h3>🧱 Material Requirement</h3>
+
+<table>
+<tr><th>Material</th><th>Quantity</th></tr>
+<tr><td>Cement</td><td>{{ result.materials.cement }} bags</td></tr>
+<tr><td>Rod</td><td>{{ result.materials.rod }} ton</td></tr>
+<tr><td>Sand</td><td>{{ result.materials.sand }} CFT</td></tr>
+<tr><td>Brick</td><td>{{ result.materials.brick }} pcs</td></tr>
+</table>
+</div>
+
+<!-- ===== CALCULATION LOGIC ===== -->
+<div class="card section">
+<h3>🧠 How This Estimate Was Calculated</h3>
+<p class="category-desc">
+    This estimate is based on standard construction assumptions and engineering thumb rules.
+</p>
+
+<ul>
+    {% for note in result.logic_notes %}
+    <li>{{ note }}</li>
+    {% endfor %}
+</ul>
+
+<p class="category-desc">
+    ⚠ This is a planning-level estimate. Final cost may vary based on design, soil condition & market rate.
+</p>
+</div>
+
+{% endif %}
+
+{% endblock %}

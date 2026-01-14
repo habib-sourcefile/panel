@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🏗 New Project – Auto Plan</h2>
+
+<form method="post" action="/projects/plan/generate">
+
+<label>Project Name</label>
+<input type="text" name="project_name" required>
+
+<label>Location</label>
+<input type="text" name="location">
+
+<label>Plot Area (SFT)</label>
+<input type="number" name="plot_area" required>
+
+<label>Road Direction</label>
+<select name="road_direction">
+    <option value="north">North</option>
+    <option value="south">South</option>
+    <option value="east">East</option>
+    <option value="west">West</option>
+</select>
+
+<br><br>
+<button type="submit">Generate Auto Plan</button>
+
+</form>
+
+{% endblock %}

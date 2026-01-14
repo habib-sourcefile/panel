@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Professional Floor Plan | Prejuktibid</title>
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            flex: 1;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+        }
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .btn-primary:hover {
+            background: #45a049;
+        }
+        .tips {
+            background: #f0f9ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .tips h4 {
+            margin-top: 0;
+            color: #2196F3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color: #2C3E50; margin-bottom: 10px;">🏛️ Professional Floor Plan Generator</h1>
+        <p style="color: #666; margin-bottom: 30px;">Create architectural floor plans with doors, windows, and furniture</p>
+        
+        <div class="card">
+            <h2 style="margin-top: 0; color: #2C3E50;">Project Details</h2>
+            <form method="POST" action="/projects/professional/generate">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Project Name *</label>
+                        <input type="text" name="project_name" required 
+                               placeholder="e.g., Modern Villa Design">
+                    </div>
+                    <div class="form-group">
+                        <label>Plot Area (sqft) *</label>
+                        <input type="number" name="plot_area" required min="500" 
+                               max="10000" value="2000" step="100">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Plot Width (ft)</label>
+                        <input type="number" name="plot_width" 
+                               placeholder="Will auto-calculate">
+                    </div>
+                    <div class="form-group">
+                        <label>Plot Depth (ft)</label>
+                        <input type="number" name="plot_depth" 
+                               placeholder="Will auto-calculate">
+                    </div>
+                    <div class="form-group">
+                        <label>Bedrooms</label>
+                        <select name="bedroom_count">
+                            <option value="1">1 Bedroom</option>
+                            <option value="2" selected>2 Bedrooms</option>
+                            <option value="3">3 Bedrooms</option>
+                            <option value="4">4 Bedrooms</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" name="include_dining" checked>
+                        Include Dining Area
+                    </label>
+                    <label>
+                        <input type="checkbox" name="include_kitchen" checked>
+                        Include Kitchen
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn-primary">
+                    🏗️ Generate Professional Floor Plan
+                </button>
+            </form>
+        </div>
+        
+        <div class="card tips">
+            <h4>📋 Professional Features Included:</h4>
+            <ul>
+                <li>✓ No overlapping rooms (automatic overlap prevention)</li>
+                <li>✓ Doors and windows placement</li>
+                <li>✓ Furniture layout suggestions</li>
+                <li>✓ Entry point marked clearly</li>
+                <li>✓ Measurement grid (10ft spacing)</li>
+                <li>✓ Circulation space calculation</li>
+                <li>✓ Area calculations for each room</li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h4>🏠 Room Size Guidelines:</h4>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                <div>
+                    <strong>Living Room:</strong> 250-400 sqft<br>
+                    <strong>Master Bedroom:</strong> 200-300 sqft<br>
+                    <strong>Bedroom:</strong> 120-200 sqft
+                </div>
+                <div>
+                    <strong>Kitchen:</strong> 100-200 sqft<br>
+                    <strong>Bathroom:</strong> 40-100 sqft<br>
+                    <strong>Dining:</strong> 120-200 sqft
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

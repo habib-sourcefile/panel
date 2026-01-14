@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block page_title %}RCC Slab Estimate{% endblock %}
+
+{% block content %}
+
+<h2>🏢 RCC Slab Estimation</h2>
+<p class="category-desc">
+    Calculate concrete, steel & cost for RCC slab using standard engineering assumptions.
+</p>
+
+<div class="card section">
+<form method="post">
+
+<div class="form-grid">
+    <div>
+        <label>Slab Area (SFT)</label>
+        <input type="number" step="0.01" name="slab_area" required>
+    </div>
+
+    <div>
+        <label>Slab Thickness (inch)</label>
+        <input type="number" step="0.1" name="thickness" value="5" required>
+    </div>
+
+    <div>
+        <label>Steel Percentage (%)</label>
+        <input type="number" step="0.1" name="steel_percent" value="1">
+    </div>
+</div>
+
+<hr>
+
+<h3>💰 Material Rates</h3>
+
+<div class="form-grid">
+    <div>
+        <label>Cement (৳/bag)</label>
+        <input type="number" name="rate_cement" value="550">
+    </div>
+
+    <div>
+        <label>Rod (৳/ton)</label>
+        <input type="number" name="rate_rod" value="95000">
+    </div>
+
+    <div>
+        <label>Sand (৳/CFT)</label>
+        <input type="number" name="rate_sand" value="45">
+    </div>
+
+    <div>
+        <label>Aggregate (৳/CFT)</label>
+        <input type="number" name="rate_aggregate" value="55">
+    </div>
+</div>
+
+<button type="submit" style="margin-top:20px;">
+    🔍 Calculate Slab
+</button>
+
+</form>
+</div>
+
+{% if result %}
+
+<div class="card section highlight">
+    <h3>📊 Summary</h3>
+    <p><strong>Slab Area:</strong> {{ result.summary.slab_area }} SFT</p>
+    <p><strong>Thickness:</strong> {{ result.summary.slab_thickness }} inch</p>
+    <p><strong>Total Cost:</strong> ৳ {{ result.summary.total_cost }}</p>
+</div>
+
+<div class="card section">
+<h3>🧱 Material Requirement</h3>
+<ul>
+    <li>Cement: {{ result.materials.cement }} bags</li>
+    <li>Sand: {{ result.materials.sand }} CFT</li>
+    <li>Aggregate: {{ result.materials.aggregate }} CFT</li>
+    <li>Steel: {{ result.materials.steel }} ton</li>
+</ul>
+</div>
+
+<div class="card section">
+<h3>💰 Cost Breakdown</h3>
+<ul>
+    <li>Cement Cost: ৳ {{ result.cost.cement_cost }}</li>
+    <li>Sand Cost: ৳ {{ result.cost.sand_cost }}</li>
+    <li>Aggregate Cost: ৳ {{ result.cost.aggregate_cost }}</li>
+    <li>Steel Cost: ৳ {{ result.cost.steel_cost }}</li>
+</ul>
+</div>
+
+<div class="card section">
+<h3>🧠 How Calculation Works</h3>
+<ul>
+    {% for note in result.logic_notes %}
+    <li>{{ note }}</li>
+    {% endfor %}
+</ul>
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,675 @@
+/* ================= GLOBAL ================= */
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: #f4f6f8;
+    color: #111827;
+}
+
+/* ================= LAYOUT ================= */
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 240px;
+    background: #1f2937;
+    color: #fff;
+    padding: 22px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 28px;
+}
+
+.sidebar a {
+    display: block;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.sidebar a:hover {
+    color: #fff;
+}
+
+.sidebar hr {
+    border: none;
+    border-top: 1px solid #374151;
+    margin: 16px 0;
+}
+
+/* ================= MAIN ================= */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= TOPBAR ================= */
+.topbar {
+    height: 64px;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ================= PROFILE DROPDOWN ================= */
+.user-menu {
+    position: relative;
+}
+
+.user-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.badge {
+    background: #e5e7eb;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dropdown */
+.dropdown {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    background: #fff;
+    width: 180px;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    border: 1px solid #e5e7eb;
+    display: none;
+    z-index: 20;
+}
+
+.dropdown a {
+    display: block;
+    padding: 10px 14px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #111827;
+}
+
+.dropdown a:hover {
+    background: #f3f4f6;
+}
+
+.user-menu.active .dropdown {
+    display: block;
+}
+
+/* ================= CONTENT ================= */
+.content {
+    padding: 32px 36px;
+}
+
+/* ================= DASHBOARD CARDS ================= */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    margin-bottom: 36px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+.card h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: #374151;
+}
+
+.card-value {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    margin-bottom: 36px;
+}
+
+/* ================= TABLE ================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+th {
+    font-size: 13px;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+/* ================= LIST ================= */
+.list-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.list-item small {
+    display: block;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* ================= LINKS ================= */
+.link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+/* ================= ESTIMATE HUB ================= */
+.estimate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+@media (max-width: 900px) {
+    .estimate-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.category-desc {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+.tool-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed #e5e7eb;
+}
+
+.tool-item:last-child {
+    border-bottom: none;
+}
+
+.tool-item a {
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.tool-item span {
+    display: block;
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* ===== LIBRARY LAYOUT ===== */
+.library-layout {
+    display: flex;
+    gap: 25px;
+}
+
+/* ===== FILTER PANEL ===== */
+.library-filter {
+    width: 220px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    height: fit-content;
+}
+
+.library-filter h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.library-filter a {
+    display: block;
+    padding: 6px 0;
+    font-size: 14px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.library-filter a:hover {
+    text-decoration: underline;
+}
+
+/* ===== SEARCH BAR ===== */
+.library-search {
+    margin-bottom: 15px;
+}
+
+.library-search input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+}
+
+/* ===== BOOK GRID ===== */
+.library-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .library-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (max-width: 900px) {
+    .library-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .library-layout {
+        flex-direction: column;
+    }
+    .library-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== BOOK CARD ===== */
+.book-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.book-card h5 {
+    margin: 0 0 6px;
+    font-size: 15px;
+}
+
+.book-card small {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.book-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.book-actions a {
+    font-size: 13px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.book-actions a:hover {
+    text-decoration: underline;
+}
+
+/* ===== FORM GRID ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 6px;
+}
+
+/* ===== SUMMARY ===== */
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 20px;
+}
+
+.big {
+    font-size: 28px;
+    font-weight: 700;
+    margin-top: 6px;
+}
+
+.highlight {
+    border-left: 6px solid #2563eb;
+}
+
+/* ===== DETAILS ===== */
+details {
+    margin-top: 10px;
+}
+
+details summary {
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ===== SECTION ===== */
+.section {
+    margin-bottom: 36px;
+}
+
+
+/* Advanced Floor Plan Styles */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-grid .form-group {
+    margin-bottom: 15px;
+}
+
+.form-grid label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-grid input,
+.form-grid select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-grid input:focus,
+.form-grid select:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+}
+
+.hint {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #666;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.col {
+    flex: 1;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+}
+
+.form-actions {
+    grid-column: span 2;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #4CAF50;
+    border: 1px solid #4CAF50;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: white;
+}
+
+.card {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tips {
+    background-color: #f8f9fa;
+    border-left: 4px solid #4CAF50;
+}
+
+.tips ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.tips li {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.page-header p {
+    margin: 0;
+    color: #666;
+}
+
+
+/* static/style.css - শেষে যোগ করুন */
+
+/* Professional floor plan styles */
+.plan-container {
+    border: 1px solid #dee2e6;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: auto;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.floor-plan-svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.room-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    background: white;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    border: 1px solid #333;
+    border-radius: 3px;
+}
+
+.export-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.btn-export {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-dxf {
+    background: #007bff;
+    color: white;
+    border: 1px solid #0069d9;
+}
+
+.btn-svg {
+    background: #28a745;
+    color: white;
+    border: 1px solid #218838;
+}
+
+.btn-print {
+    background: #6c757d;
+    color: white;
+    border: 1px solid #545b62;
+}
+
+.architectural-notes {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+}
+
+.sidebar .highlight {
+    background: #4CAF50;
+    color: white;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 5px 0;
+}
+
+.sidebar .highlight:hover {
+    background: #45a049;
+}
+
+/* Furniture icons */
+.furniture-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.furniture-item {
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    border-left: 3px solid #007bff;
+}

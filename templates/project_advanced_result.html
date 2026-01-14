@@ -1,0 +1,171 @@
+<!-- templates/project_advanced_result.html -->
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>✅ Floor Plan Generated Successfully!</h1>
+    <p>Project: <strong>{{ project }}</strong> | Location: {{ location }}</p>
+</div>
+
+<div class="row">
+    <div class="col-8">
+        <div class="card">
+            <div class="plan-container">
+                {{ svg|safe }}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-4">
+        <div class="card">
+            <h3>📊 Project Statistics</h3>
+            <table class="stats-table">
+                <tr>
+                    <td>Plot Dimensions:</td>
+                    <td><strong>{{ "%.1f"|format(plot_width) }}' × {{ "%.1f"|format(plot_depth) }}'</strong></td>
+                </tr>
+                <tr>
+                    <td>Plot Area:</td>
+                    <td><strong>{{ "%.0f"|format(plot_area) }} sqft</strong></td>
+                </tr>
+                <tr>
+                    <td>Built-up Area:</td>
+                    <td><strong>{{ "%.0f"|format(statistics.total_built_area) }} sqft</strong></td>
+                </tr>
+                <tr>
+                    <td>Coverage:</td>
+                    <td><strong>{{ "%.1f"|format(statistics.coverage_percentage) }}%</strong></td>
+                </tr>
+                <tr>
+                    <td>Number of Rooms:</td>
+                    <td><strong>{{ statistics.room_count }}</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>🏘️ Room Details</h3>
+            <div class="room-list">
+                {% for room in rooms %}
+                <div class="room-item">
+                    <div class="room-color" style="background-color: {{ room.color }};"></div>
+                    <div class="room-info">
+                        <strong>{{ room.name }}</strong><br>
+                        <small>{{ "%.0f"|format(room.area) }} sqft ({{ "%.1f"|format(room.width) }}' × {{ "%.1f"|format(room.height) }}')</small>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📥 Export Options</h3>
+            <div class="btn-group-vertical">
+                <button onclick="downloadSVG()" class="btn btn-success">
+                    📄 Download as SVG
+                </button>
+                <button onclick="window.print()" class="btn btn-secondary">
+                    🖨️ Print Floor Plan
+                </button>
+                <a href="/projects/advanced" class="btn btn-outline">
+                    🔄 Generate New Plan
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card architectural-notes">
+    <h3>🏛️ Architectural Notes</h3>
+    <ul>
+        <li>This is a <strong>preliminary design</strong> for planning purposes</li>
+        <li>Consult with a licensed architect for structural design</li>
+        <li>Consider local building codes and regulations</li>
+        <li>Include space for staircases, utilities, and storage</li>
+        <li>Plan for proper ventilation and natural lighting</li>
+        <li>All dimensions are approximate</li>
+    </ul>
+</div>
+
+<script>
+function downloadSVG() {
+    const svg = document.querySelector('svg');
+    const serializer = new XMLSerializer();
+    const source = serializer.serializeToString(svg);
+    const blob = new Blob([source], {type: "image/svg+xml"});
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'floor-plan-{{ project }}.svg';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+}
+</script>
+
+<style>
+.plan-container {
+    border: 1px solid #ddd;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    overflow: auto;
+    text-align: center;
+}
+
+.stats-table {
+    width: 100%;
+}
+
+.stats-table td {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stats-table tr:last-child td {
+    border-bottom: none;
+}
+
+.room-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.room-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.room-color {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #333;
+    border-radius: 3px;
+    margin-right: 10px;
+}
+
+.room-info {
+    flex: 1;
+}
+
+.btn-group-vertical button {
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.architectural-notes ul {
+    padding-left: 20px;
+}
+
+.architectural-notes li {
+    margin-bottom: 8px;
+    color: #555;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Floor Plan Result | Prejuktibid</title>
+    <style>
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .plan-container {
+            border: 2px solid #333;
+            padding: 20px;
+            background: white;
+            margin: 20px 0;
+            overflow: auto;
+        }
+        .stats-box {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .btn-group { margin: 20px 0; }
+        .btn {
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .btn-download { background: #4CAF50; color: white; }
+        .btn-edit { background: #2196F3; color: white; }
+        .btn-export { background: #FF9800; color: white; }
+        .room-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+        .color-box {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏡 Floor Plan Generated Successfully!</h1>
+        <h2>Project: {{ project.name }}</h2>
+
+        <div class="stats-box">
+            <h3>📊 Project Statistics</h3>
+            <p><strong>Plot Dimensions:</strong> {{ statistics.plot_dimensions }}</p>
+            <p><strong>Total Built-up Area:</strong> {{ statistics.total_built_area }} sqft</p>
+            <p><strong>Coverage Percentage:</strong> {{ statistics.coverage_percentage }}%</p>
+            <p><strong>Number of Rooms:</strong> {{ statistics.room_count }}</p>
+        </div>
+
+        <div class="room-legend">
+            {% for room in project.rooms %}
+            <div class="legend-item">
+                <div class="color-box" style="background-color: {{ room.color }};"></div>
+                <span>{{ room.name }} ({{ room.area|round(0) }} sqft)</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="plan-container">
+            {{ svg|safe }}
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-download" onclick="downloadSVG()">📥 Download SVG</button>
+            <button class="btn btn-edit" onclick="window.history.back()">✏️ Edit Parameters</button>
+            <a href="/projects/{{ project.id }}/export?format=json" class="btn btn-export">📤 Export as JSON</a>
+        </div>
+
+        <div class="notes">
+            <h3>📝 Architectural Notes:</h3>
+            <ul>
+                <li>This is an auto-generated preliminary design</li>
+                <li>Consult with an architect for structural details</li>
+                <li>Consider local building codes and regulations</li>
+                <li>Allow space for staircases and utilities</li>
+                <li>North-facing rooms get diffused light</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function downloadSVG() {
+            const svg = document.querySelector('svg');
+            const serializer = new XMLSerializer();
+            const source = serializer.serializeToString(svg);
+            const blob = new Blob([source], {type: "image/svg+xml"});
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'floor-plan-{{ project.name }}.svg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>

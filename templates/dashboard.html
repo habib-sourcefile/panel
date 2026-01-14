@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+
+<!-- ================= SUMMARY CARDS ================= -->
+<div class="card-grid">
+
+    <div class="card">
+        <h4>🧱 Materials</h4>
+        <p class="card-value">{{ materials|length }}</p>
+        <small>Active materials</small>
+    </div>
+
+    <div class="card">
+        <h4>📚 Library</h4>
+        <p class="card-value">Available</p>
+        <small>Engineering resources</small>
+    </div>
+
+    <div class="card">
+        <h4>📐 Estimation</h4>
+        <p class="card-value">Ready</p>
+        <small>Cost calculators</small>
+    </div>
+
+    <div class="card">
+        <h4>🏷 Package</h4>
+        <p class="card-value">FREE</p>
+        <small>Upgrade anytime</small>
+    </div>
+
+</div>
+
+<!-- ================= MATERIAL TABLE ================= -->
+<div class="card">
+    <h3>📊 Key Material Prices</h3>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Unit</th>
+            <th>Price</th>
+            <th>Updated</th>
+        </tr>
+        {% for m in materials %}
+        <tr>
+            <td>{{ m[0] }}</td>
+            <td>{{ m[1] }}</td>
+            <td>{{ m[2] }}</td>
+            <td>{{ m[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a class="link" href="/materials/manage">View all materials →</a>
+</div>
+
+<!-- ================= NEWS ================= -->
+<div class="card">
+    <h3>📰 Latest News</h3>
+
+    {% if news_list %}
+        {% for n in news_list %}
+            <div class="list-item">
+                <strong>{{ n[0] }}</strong>
+                <p>{{ n[1] }}</p>
+                <small>{{ n[2] }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No news available</p>
+    {% endif %}
+</div>
+
+<!-- ================= NOTICES ================= -->
+<div class="card">
+    <h3>📢 Notices</h3>
+
+    {% if notices %}
+        {% for note in notices %}
+            <div class="list-item">
+                {{ note[0] }}
+                <small>{{ note[1] }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No notices</p>
+    {% endif %}
+</div>
+
+{% endblock %}

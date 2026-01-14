@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block page_title %}Auto 2D Plan{% endblock %}
+
+{% block content %}
+
+<div class="card">
+    <h2>📐 Auto Generated 2D Plan</h2>
+    <p class="category-desc">
+        This is an auto-generated preview based on your plot information.
+    </p>
+
+    <!-- SVG PLAN -->
+    <div style="border:1px solid #e5e7eb; padding:15px; overflow:auto;">
+        {{ svg_plan | safe }}
+    </div>
+
+    <hr>
+
+    {% if is_free %}
+        <p style="color:#ef4444;">
+            🔒 FREE Preview – Download & Edit locked
+        </p>
+        <button disabled>⬇ Download</button>
+        <button disabled>Edit Plan</button>
+
+        <br><br>
+        <a href="#" class="link">Upgrade to PRO</a>
+    {% else %}
+        <button>⬇ Download SVG</button>
+        <button>Edit Layout</button>
+    {% endif %}
+</div>
+
+{% endblock %}

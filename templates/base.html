@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Projuktibid Engineering Panel</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="logo">Projuktibid</div>
+
+        <nav>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/estimate">Estimate</a>
+            <a href="/library">Library</a>
+
+            {% if request.cookies.get('user') == 'admin@projuktibid.com' %}
+                <hr>
+                <a href="/materials/manage">Material Price</a>
+                <a href="/materials/add">Add Material</a>
+                <a href="/news/manage">Manage News</a>
+                <a href="/notice/manage">Manage Notice</a>
+                <a href="/library/upload">Upload Book</a>
+            {% endif %}
+
+            <hr>
+            <a href="/projects/professional" class="highlight">
+            🏗️ Professional Floor Plan
+        </a>
+        <a href="/projects/advanced">Advanced Floor Plan</a>
+            <a href="/projects/new">Project</a>
+            <a href="#">Smart Structural Design</a>
+            <a href="#">Engineering Chatbot</a>
+            <a href="#">Software</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+
+        <!-- ===== TOPBAR (INCLUDE) ===== -->
+        {% include "topbar.html" %}
+
+        <!-- ===== PAGE CONTENT ===== -->
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

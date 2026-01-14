@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block page_title %}Estimate Tools{% endblock %}
+
+{% block content %}
+
+<h2>📐 Estimation & Calculation Hub</h2>
+<p style="color:#6b7280; margin-bottom:20px;">
+    Select a category to access professional construction estimation tools.
+</p>
+
+<!-- ================= CATEGORY GRID ================= -->
+<div class="estimate-grid">
+
+    <!-- ===== CATEGORY 1 ===== -->
+    <div class="card">
+        <h3>🏠 Building Estimation</h3>
+        <p class="category-desc">
+            Complete budget estimation for residential & commercial buildings.
+        </p>
+
+        <div class="tool-item">
+            <a href="/estimate/building">Building Cost Estimate</a>
+            <span>Overall construction cost based on area, floors & material rates</span>
+        </div>
+
+        <div class="tool-item">
+            <a href="#">Project BOQ Estimate</a>
+            <span>Item-wise Bill of Quantities for full project planning</span>
+        </div>
+
+        <div class="tool-item">
+            <a href="#">PWD Rate Analysis</a>
+            <span>Estimate using standard PWD schedule of rates</span>
+        </div>
+    </div>
+
+    <!-- ===== CATEGORY 2 ===== -->
+    <div class="card">
+        <h3>🧱 Structural Work</h3>
+        <p class="category-desc">
+            Quantity & cost calculation for structural components.
+        </p>
+
+        <div class="tool-item">
+            <a href="/estimate/brickwork">Brickwork Estimate</a>
+            <span>Brick quantity and cost calculation for walls</span>
+        </div>
+
+        <div class="tool-item">
+            <a href="/estimate/column">Column Estimate</a>
+            <span>Concrete & reinforcement calculation for RCC columns</span>
+        </div>
+        <div class="tool-item">
+            <a href="/estimate/slab">Slab Estimate</a>
+            <span>Concrete & reinforcement calculation for RCC columns</span>
+        </div>
+
+        <div class="tool-item">
+            <a href="/estimate/pile">Pile Estimate</a>
+            <span>Pile quantity, depth & material estimation</span>
+        </div>
+    </div>
+
+    <!-- ===== CATEGORY 3 ===== -->
+    <div class="card">
+        <h3>🔩 Steel & Concrete</h3>
+        <p class="category-desc">
+            Detailed reinforcement & concrete calculation tools.
+        </p>
+
+        <div class="tool-item">
+            <a href="#">Steel Quantity Calculator</a>
+            <span>Bar-wise steel quantity calculation (dia, spacing, length)</span>
+        </div>
+
+        <div class="tool-item">
+            <a href="#">Concrete Volume Calculator</a>
+            <span>Concrete quantity based on mix ratio & element size</span>
+        </div>
+    </div>
+
+    <!-- ===== CATEGORY 4 ===== -->
+    <div class="card">
+        <h3>📊 Advanced Estimation</h3>
+        <p class="category-desc">
+            Professional planning & feasibility level tools.
+        </p>
+
+        <div class="tool-item">
+            <a href="#">Project Feasibility Estimate</a>
+            <span>Rough cost analysis for early-stage project decisions</span>
+        </div>
+
+        <div class="tool-item">
+            <a href="#">Cost Comparison Tool</a>
+            <span>Compare normal vs premium construction costs</span>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

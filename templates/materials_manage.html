@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>🧱 Manage Material Prices (Admin)</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Material</th>
+        <th>Unit</th>
+        <th>Current Price</th>
+        <th>Update</th>
+    </tr>
+
+    {% for m in materials %}
+    <tr>
+        <td>{{ m[1] }}</td>
+        <td>{{ m[2] }}</td>
+        <td>{{ m[3] }}</td>
+        <td>
+            <form method="post">
+                <input type="hidden" name="material_id" value="{{ m[0] }}">
+                <input type="number" step="0.01" name="price" required>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

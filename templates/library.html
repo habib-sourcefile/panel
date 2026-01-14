@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block page_title %}Code Library{% endblock %}
+
+{% block content %}
+
+<h2>📚 Engineering Code & Reference Library</h2>
+<p class="category-desc">
+    Browse building codes, textbooks & professional engineering references.
+</p>
+
+<div class="library-layout">
+
+    <!-- ===== LEFT FILTER ===== -->
+    <aside class="library-filter">
+        <h4>Filter by Category</h4>
+        <a href="/library">All</a>
+        <a href="?category=Building Code">Building Code</a>
+        <a href="?category=Structural Design">Structural Design</a>
+        <a href="?category=Text Book">Text Book</a>
+        <a href="?category=Guideline">Guideline</a>
+        <a href="?category=Site Engineering">Site Engineering</a>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <section style="flex:1">
+
+        <!-- Search -->
+        <div class="library-search">
+            <input
+                type="text"
+                placeholder="Search by keyword (BNBC, Structural, Fire...)"
+                onkeyup="filterBooks(this.value)"
+            >
+        </div>
+
+        <!-- Book Grid -->
+        <div class="library-grid" id="bookGrid">
+
+            {% for book in books %}
+            <div class="book-card" data-title="{{ book[1]|lower }}">
+
+                <div>
+                    <h5>{{ book[1] }}</h5>
+                    <small>{{ book[2] }}</small>
+                </div>
+
+                <div class="book-actions">
+                    <a href="/library/read/{{ book[0] }}" target="_blank">📖 Read</a>
+                    <a href="/library/download/{{ book[0] }}">⬇ Download</a>
+                </div>
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</div>
+
+<!-- ===== SEARCH SCRIPT ===== -->
+<script>
+function filterBooks(keyword) {
+    keyword = keyword.toLowerCase();
+    document.querySelectorAll(".book-card").forEach(card => {
+        card.style.display = card.dataset.title.includes(keyword)
+            ? "block"
+            : "none";
+    });
+}
+</script>
+
+{% endblock %}

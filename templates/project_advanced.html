@@ -1,0 +1,103 @@
+<!-- templates/project_advanced.html -->
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🏠 Advanced Floor Plan Generator</h1>
+    <p>Create intelligent floor plans with architectural guidelines</p>
+</div>
+
+<div class="card">
+    <form method="POST" action="/projects/advanced/generate" class="form-grid">
+
+        <div class="form-group">
+            <label>Project Name *</label>
+            <input type="text" name="project_name" required placeholder="e.g., My Dream House">
+        </div>
+
+        <div class="form-group">
+            <label>Location *</label>
+            <input type="text" name="location" required placeholder="e.g., Dhaka, Bangladesh">
+        </div>
+
+        <div class="form-group">
+            <label>Plot Area (sqft) *</label>
+            <input type="number" name="plot_area" required min="500" max="10000" placeholder="e.g., 1200">
+            <small class="hint">Typical: 1200-2400 sqft for a family house</small>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="form-group">
+                    <label>Plot Width (ft)</label>
+                    <input type="number" name="plot_width" placeholder="Auto-calculated">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label>Plot Depth (ft)</label>
+                    <input type="number" name="plot_depth" placeholder="Auto-calculated">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="form-group">
+                    <label>Number of Bedrooms</label>
+                    <select name="bedroom_count">
+                        <option value="1">1 Bedroom</option>
+                        <option value="2" selected>2 Bedrooms</option>
+                        <option value="3">3 Bedrooms</option>
+                        <option value="4">4 Bedrooms</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label>Architectural Style</label>
+                    <select name="style">
+                        <option value="modern">Modern</option>
+                        <option value="traditional">Traditional</option>
+                        <option value="compact">Compact</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group checkbox-group">
+            <label>
+                <input type="checkbox" name="include_dining" checked>
+                Include Dining Area
+            </label>
+
+            <label>
+                <input type="checkbox" name="include_balcony">
+                Include Balcony (Coming Soon)
+            </label>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                🏗️ Generate Floor Plan
+            </button>
+            <a href="/projects/new" class="btn btn-secondary">
+                ← Back to Basic Version
+            </a>
+        </div>
+    </form>
+</div>
+
+<div class="card tips">
+    <h3>📋 Architectural Guidelines</h3>
+    <ul>
+        <li>✓ Minimum room size: 80 sqft</li>
+        <li>✓ Living room should face road/entrance</li>
+        <li>✓ Bedrooms in quieter corners</li>
+        <li>✓ Kitchen near service area</li>
+        <li>✓ Optimal coverage: 60-70% of plot</li>
+        <li>✓ Minimum clearance: 3 feet between walls</li>
+    </ul>
+</div>
+{% endblock %}

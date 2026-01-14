@@ -1,0 +1,36 @@
+<header class="topbar">
+
+    <div class="page-title">
+        {% block page_title %}Dashboard Overview{% endblock %}
+    </div>
+
+    <div class="user-menu" id="userMenu">
+        <div class="user-trigger" onclick="toggleMenu()">
+            <span class="user-email">{{ request.cookies.get('user') }}</span>
+            <span class="badge">FREE</span>
+            <div class="avatar">
+                {{ request.cookies.get('user')[0]|upper }}
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <a href="/profile">👤 Profile</a>
+            <a href="/billing">💳 Billing</a>
+            <a href="/logout">🚪 Logout</a>
+        </div>
+    </div>
+
+</header>
+
+<script>
+function toggleMenu() {
+    document.getElementById("userMenu").classList.toggle("active");
+}
+
+document.addEventListener("click", function(e){
+    const menu = document.getElementById("userMenu");
+    if (!menu.contains(e.target)) {
+        menu.classList.remove("active");
+    }
+});
+</script>
